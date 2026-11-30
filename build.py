@@ -22,7 +22,7 @@ PRO_PRICE = ''              # e.g. '9.99'  (leave empty to show "In app")
 
 ROOT = Path(__file__).parent
 data = json.loads((ROOT / 'reference-data.json').read_text())
-BRAND = 'CŌR'
+BRAND = 'COR'
 DOWNLOAD = APP_STORE_URL or '#download'
 DOWNLOAD_LABEL = 'Download for iPhone' if APP_STORE_URL else 'Coming soon'
 AVAILABILITY = 'Built for iPhone' if APP_STORE_URL else 'Coming soon for iPhone'
@@ -52,7 +52,7 @@ def button(label=DOWNLOAD_LABEL, href=DOWNLOAD, cls='solid-button'):
 def section_header(index):
     t = data['sections'][index]['texts']
     return (f'<header class="section-header reveal"><h2>{escape(t[0])}</h2>'
-            f'<p>{escape(t[1].replace("CŌR", BRAND))}</p></header>')
+            f'<p>{escape(t[1].replace("COR", BRAND))}</p></header>')
 
 
 # ── Phone (shared by hero + how-it-works) ───────────────────────────────
@@ -140,7 +140,7 @@ showcase_items = [
     ('food', 'Hidden ingredients', 'questions', 'Add the details a photo can miss.',
      'Add oil, butter, sauces or other extras a photo may miss before reviewing your meal estimate.'),
     ('ingredients', 'Understand the grade', 'ingredients', 'See the reasons behind the grade.',
-     'Review ingredient flags, positive findings and the explanation behind a product’s CŌR grade.')
+     'Review ingredient flags, positive findings and the explanation behind a product’s COR grade.')
 ]
 
 showcase_tabs = ''.join(
@@ -150,7 +150,7 @@ showcase_tabs = ''.join(
     f'<span class="showcase-tab-number">0{i + 1}</span><span class="showcase-tab-title">{escape(label)}</span><span class="showcase-tab-arrow" aria-hidden="true">↗</span>'
     f'<span class="showcase-tab-description">{escape(description)}</span></button>'
     for i, (key, label, image_name, _, description) in enumerate(showcase_items))
-showcase_image = img('product/questions.webp', 'CŌR food details screen, shown with illustrative records', 'showcase-screen', True)
+showcase_image = img('product/questions.webp', 'COR food details screen, shown with illustrative records', 'showcase-screen', True)
 
 nav_links = ''.join(f'<a class="lens-link" href="{h}">{t}</a>' for t, h in NAV)
 hero_copy = 'Track your meals, understand ingredients and follow your strength training—all in COR.'
@@ -167,17 +167,17 @@ final_cta = button('Join the waitlist', '#waitlist')
 html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>COR Active – Track the work. See the payoff.</title>
-<meta name="description" content="Meals, weight, sets, reps and body fat—plus calories, ingredients and a score that shows the math. Join the CŌR Active launch waitlist.">
+<meta name="description" content="Meals, weight, sets, reps and body fat—plus calories, ingredients and a score that shows the math. Join the COR Active launch waitlist.">
 <link rel="canonical" href="https://coractive.co/">
 <meta property="og:url" content="https://coractive.co/">
 <meta name="theme-color" content="#030505">
-<meta property="og:type" content="website"><meta property="og:title" content="COR Active – Track the work. See the payoff."><meta property="og:description" content="Meals, weight, sets, reps and body fat—plus calories, ingredients and a score that shows the math. Join the CŌR Active launch waitlist."><meta property="og:image" content="https://coractive.co/assets/brand/cor-og-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="CŌR nutrition and training app screen with the message Track the work. See the payoff.">
+<meta property="og:type" content="website"><meta property="og:title" content="COR Active – Track the work. See the payoff."><meta property="og:description" content="Meals, weight, sets, reps and body fat—plus calories, ingredients and a score that shows the math. Join the COR Active launch waitlist."><meta property="og:image" content="https://coractive.co/assets/brand/cor-og-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="COR nutrition and training app screen with the message Track the work. See the payoff.">
 <link rel="icon" href="{versioned_asset('favicon-32.png')}" sizes="32x32" type="image/png"><link rel="icon" href="{versioned_asset('favicon-64.png')}" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="{versioned_asset('apple-touch-icon.png')}">
 <link rel="preload" href="{versioned_asset('assets/brand/cor-metal-wordmark.webp')}" as="image">
 <link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="{versioned_asset('style.css')}">
 <script>try{{if(sessionStorage.getItem('cor-preloaded'))document.documentElement.classList.add('skip-preloader')}}catch(e){{}}</script>
 <script src="{versioned_asset('app.js')}" defer></script><script type="module" src="{versioned_asset('original-components.js')}"></script><script type="module" src="{versioned_asset('sticky-original.js')}"></script></head>
-<body>
+<body class="cor-home">
 <div class="preloader" aria-hidden="true"><div class="preloader-mark"><img src="{versioned_asset('assets/brand/cor-metal-wordmark.webp')}" alt=""><span class="preloader-shine"></span></div></div>
 <div class="custom-cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
 <a class="skip-link" href="#main">Skip to content</a><div class="ambient" aria-hidden="true"></div>
@@ -194,16 +194,16 @@ html = f'''<!doctype html>
 <section class="how-section section" id="how-it-works"><div class="how-sticky"><div class="how-left">{how_titles}</div>{phone('how-phone')}<div class="how-right">{how_descs}<div class="how-dots">{how_dots}</div></div></div></section>
 <section class="meal-section section" id="meal-deconstruct"><header class="section-header reveal"><h2>The oil you can’t see still counts.</h2><p>A meal is more than what appears in a photo. Go beyond calories to understand what goes into it.</p></header><div class="burger-stage">{burger}</div></section>
 <section class="ingredient-detail section" id="features"><span id="screens" class="anchor-alias"></span><div class="ingredient-detail-phone reveal"><div class="real-flow-phone"><div class="real-flow-screen"><img class="ingredient-grade-capture" src="/assets/product/ingredients.webp" alt="COR ingredient grade and findings, illustrative product" loading="lazy"></div>{img('brand/iphone-18-pro-max-glacier-portrait.png', '', 'real-flow-bezel')}</div></div><div class="ingredient-detail-copy reveal"><span class="eyebrow">INGREDIENT INSIGHTS</span><h2>Understand the grade.</h2><p>See the ingredient flags, positive findings and explanation behind a product’s COR grade.</p><p class="ingredient-detail-note">The details behind the score, in one view.</p></div></section>
-<section class="barbell-section" id="training-intro"><div class="barbell-pin"><header class="section-header"><p class="assembly-eyebrow">FUEL. TRAIN. BUILD.</p><h2>Built one set at a time.</h2><p>From the food that fuels you to the work you put in.</p></header><div class="barbell-stage">{barbell_assembly}</div><a class="assembly-next" href="#strength">See your training in CŌR <span aria-hidden="true">↓</span></a></div></section>
-<section class="training-story section" id="strength"><header class="section-header training-heading"><h2>Your training, in focus.</h2><p>Session history. Training volume. Muscle groups.</p></header><div id="original-sticky"><p>Training volume, recent sessions, personal records and weight trends in CŌR.</p></div><div class="strength-screen-links" aria-label="Enlarge training app screens"><button type="button" class="strength-screen-button dot-button dot-button-dark" data-screen="/assets/product/workout-history.webp" data-title="Workout history"><span class="dot-label">Workout history</span></button><button type="button" class="strength-screen-button dot-button dot-button-dark" data-screen="/assets/product/strength.webp" data-title="Strength overview"><span class="dot-label">Strength overview</span></button><button type="button" class="strength-screen-button dot-button dot-button-dark" data-screen="/assets/product/muscle-balance.webp" data-title="Muscle groups"><span class="dot-label">Muscle groups</span></button></div></section>
+<section class="barbell-section" id="training-intro"><div class="barbell-pin"><header class="section-header"><p class="assembly-eyebrow">FUEL. TRAIN. BUILD.</p><h2>Built one set at a time.</h2><p>From the food that fuels you to the work you put in.</p></header><div class="barbell-stage">{barbell_assembly}</div><a class="assembly-next" href="#strength">See your training in COR <span aria-hidden="true">↓</span></a></div></section>
+<section class="training-story section" id="strength"><header class="section-header training-heading"><h2>Your training, in focus.</h2><p>Session history. Training volume. Muscle groups.</p></header><div id="original-sticky"><p>Training volume, recent sessions, personal records and weight trends in COR.</p></div><div class="strength-screen-links" aria-label="Enlarge training app screens"><button type="button" class="strength-screen-button dot-button dot-button-dark" data-screen="/assets/product/workout-history.webp" data-title="Workout history"><span class="dot-label">Workout history</span></button><button type="button" class="strength-screen-button dot-button dot-button-dark" data-screen="/assets/product/strength.webp" data-title="Strength overview"><span class="dot-label">Strength overview</span></button><button type="button" class="strength-screen-button dot-button dot-button-dark" data-screen="/assets/product/muscle-balance.webp" data-title="Muscle groups"><span class="dot-label">Muscle groups</span></button></div></section>
 
 {(ROOT / 'waitlist-form.html').read_text()}
 
 <section class="everyday-section" id="everyday" aria-label="COR everyday essentials"><div class="everyday-scene"><svg class="everyday-object everyday-bottle" viewBox="30 90 250 880" role="img" aria-label="Silver bottle"><image href="/assets/product/everyday-essentials.webp" width="1536" height="1024"/></svg><svg class="everyday-object everyday-wallet" viewBox="280 90 370 260" role="img" aria-label="Blue wallet"><image href="/assets/product/everyday-essentials.webp" width="1536" height="1024"/></svg><svg class="everyday-object everyday-can" viewBox="320 350 280 640" role="img" aria-label="Bloom drink"><image href="/assets/product/everyday-essentials.webp" width="1536" height="1024"/></svg><svg class="everyday-object everyday-bar" viewBox="915 120 600 240" role="img" aria-label="David protein bar"><image href="/assets/product/everyday-essentials.webp" width="1536" height="1024"/></svg><svg class="everyday-key" viewBox="1060 370 300 610" role="img" aria-label="Key fob placed sideways below the wallet"><image href="/assets/product/everyday-essentials.webp" width="1536" height="1024"/></svg><img class="everyday-watch" src="/assets/product/everyday-apple-watch.png" alt="Apple Watch with a metallic Milanese band and inactive display" loading="lazy" decoding="async" width="520" height="800"><div class="everyday-phone"><img class="everyday-screen" src="/assets/product/home.webp" alt="COR daily calorie and macro targets, with illustrative records" loading="lazy" decoding="async"><img class="everyday-bezel" src="/assets/brand/iphone-18-pro-max-glacier-portrait.png" alt="" loading="lazy" decoding="async"></div></div></section>
 </main>
-<dialog id="screen-viewer" aria-labelledby="screen-viewer-title"><button class="screen-close" aria-label="Close app screenshot">×</button><h2 id="screen-viewer-title">CŌR app screen</h2><p>CŌR interface · illustrative records</p><img alt=""></dialog>
-<footer class="footer" id="legal"><div class="footer-top" id="contact"><div class="footer-about"><p>The nutrition and training app that shows its work.</p></div><div><h3>Product</h3><a href="#top">Home</a><a href="#waitlist">Join the waitlist</a>{contact_link}</div><div><h3>Legal &amp; Privacy</h3>{legal_links}</div></div>
-<div class="copyright">© 2026 CŌR Active. All rights reserved.</div>
+<dialog id="screen-viewer" aria-labelledby="screen-viewer-title"><button class="screen-close" aria-label="Close app screenshot">×</button><h2 id="screen-viewer-title">COR app screen</h2><p>COR interface · illustrative records</p><img alt=""></dialog>
+<footer class="footer" id="legal"><div class="footer-top" id="contact"><div class="footer-about"><p>The nutrition and training app that shows its work.</p></div><div><h3>Product</h3><a href="#top">Home</a><a href="#waitlist">Join the waitlist</a><a href="/support/">Support</a>{contact_link}</div><div><h3>Legal &amp; Privacy</h3>{legal_links}</div></div>
+<div class="copyright">© 2026 COR Active. All rights reserved.</div>
 <div class="footer-mark-wrap"><a class="footer-metal" href="#top" aria-label="Back to top"><video autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="{versioned_asset('assets/brand/cor-liquid-metal-poster.jpg')}"><source src="{versioned_asset('assets/brand/cor-liquid-metal.mp4')}" type="video/mp4"></video></a></div></footer>
 </body></html>'''
 (ROOT / 'dist/index.html').write_text(html)
@@ -220,38 +220,70 @@ def legal_page(title, slug, description, body):
 <article>{body}<p class="legal-top-link"><a href="mailto:{escape(SUPPORT_EMAIL, quote=True)}">Questions? Contact {escape(SUPPORT_EMAIL)}</a></p><a class="legal-top-link" href="/">Return to {BRAND} Active</a></article>
 </main></body></html>'''
 
+def support_page():
+    email = escape(SUPPORT_EMAIL, quote=True)
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support | COR Active</title><meta name="description" content="Get help with COR Active, manage your subscription, or send beta feedback.">
+<link rel="canonical" href="https://coractive.co/support/"><meta name="theme-color" content="#000000">
+<link rel="icon" href="{versioned_asset('favicon-32.png')}" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="{versioned_asset('style.css')}"><link rel="stylesheet" href="{versioned_asset('support.css')}"></head>
+<body><a class="skip-link" href="#support-main">Skip to content</a><main id="support-main" class="legal-document support-document" tabindex="-1">
+<header><a href="/" class="legal-top-link">← Back to COR Active</a><h1>COR Active Support</h1>
+<p>Get help with your account, subscription or the TestFlight beta.</p></header>
+<article>
+<section class="support-contact" aria-labelledby="support-contact-title"><h2 id="support-contact-title">Contact support</h2>
+<p>For private help with your account, billing or an issue you can’t resolve in the app, email us.</p>
+<a class="support-email" href="mailto:{email}">{email}</a>
+<p>Please don’t include passwords, payment details or personal health information.</p></section>
+<h2>Restore a purchase</h2>
+<p>In COR, go to <strong>Settings → Restore Purchases</strong>. Use the Apple Account that made the original purchase. If you’re still on the subscription screen, tap <strong>Restore</strong> there.</p>
+<h2>Manage or cancel a subscription</h2>
+<p>In COR, go to <strong>Settings → Membership → Manage Subscription</strong>, or <a href="https://apps.apple.com/account/subscriptions/">manage subscriptions with Apple</a>.</p>
+<h2>Delete your account</h2>
+<p>In COR, go to <strong>Settings → Account Info → Delete Account</strong>. Deleting your COR account does not cancel Apple billing. If you have an active subscription, <a href="https://apps.apple.com/account/subscriptions/">cancel it with Apple</a> separately to stop future renewals.</p>
+<h2>Report a beta bug</h2>
+<p>Open <strong>TestFlight → COR Active → Send Beta Feedback</strong>. Include what you tapped, what you expected, what happened, your iPhone model and iOS version, and the COR build number if you have it. Remove any personal or health details from screenshots.</p>
+<p>For a feature idea, use <strong>Feedback</strong> in COR Settings. Keep account and billing details in private support email.</p>
+</article></main></body></html>'''
+
+
+support_target = ROOT / 'dist/support'
+support_target.mkdir(parents=True, exist_ok=True)
+(support_target / 'index.html').write_text(support_page())
+
 privacy_body = '''
-<p><strong>Draft for review:</strong> This page describes the intended practices supplied for CŌR. Confirm the bracketed operational details and have the final policy reviewed before making it public.</p>
-<h2>Who this policy covers</h2><p>This policy covers the CŌR iPhone and Apple Watch apps, the CŌR Active website, and the launch waitlist. “CŌR,” “we,” and “our” refer to CŌR Active. For privacy questions, contact <a href="mailto:support@coractive.co">support@coractive.co</a>.</p>
+<p><strong>Draft for review:</strong> This page describes the intended practices supplied for COR. Confirm the bracketed operational details and have the final policy reviewed before making it public.</p>
+<h2>Who this policy covers</h2><p>This policy covers the COR iPhone and Apple Watch apps, the COR Active website, and the launch waitlist. “COR,” “we,” and “our” refer to COR Active. For privacy questions, contact <a href="mailto:support@coractive.co">support@coractive.co</a>.</p>
 <h2>Information you provide</h2><ul><li>Account details supplied through Sign in with Apple or Google, such as an account identifier, name, or email address, handled through Supabase.</li><li>Profile and app information you choose to enter, including goals, meals, nutrition, workouts, weight, measurements, and feedback.</li><li>Health information you choose to connect through Apple Health, subject to the permissions you grant. Supported information may include steps, workouts, heart rate, sleep, weight, body fat, and meal calories or macros. You can manage access in Apple Health and iOS settings.</li><li>Photos, descriptions, and other content you submit when you choose an AI feature. A feature may send the content needed for that request to its AI service provider.</li><li>If you join the launch waitlist, your email address and subscription or confirmation status, handled through Brevo.</li></ul>
-<h2>How information is used</h2><p>We use information to operate and personalize CŌR, sync your account, show the health and fitness features you request, answer support messages, process an AI request you choose to make, and send waitlist or launch updates you signed up to receive.</p>
-<h2>Apple Health information</h2><p>HealthKit access is permission-based. You can grant or deny supported read and write permissions separately. We use health information to provide CŌR health and fitness functionality. We do not sell health data and do not use it for advertising. Health data is not used to target ads. Information already written to Apple Health may remain there after you delete your CŌR account; manage or remove those records in Apple Health.</p>
-<h2>Optional AI features</h2><p>AI features are optional. When you choose one, CŌR may send the text, image, or other information shown in that feature to an AI provider so it can return an estimate or response. Review the in-app notice before sending. <strong>[Before publication, list the active AI providers, the types of inputs each receives, and their retention or model-training terms.]</strong></p>
+<h2>How information is used</h2><p>We use information to operate and personalize COR, sync your account, show the health and fitness features you request, answer support messages, process an AI request you choose to make, and send waitlist or launch updates you signed up to receive.</p>
+<h2>Apple Health information</h2><p>HealthKit access is permission-based. You can grant or deny supported read and write permissions separately. We use health information to provide COR health and fitness functionality. We do not sell health data and do not use it for advertising. Health data is not used to target ads. Information already written to Apple Health may remain there after you delete your COR account; manage or remove those records in Apple Health.</p>
+<h2>Optional AI features</h2><p>AI features are optional. When you choose one, COR may send the text, image, or other information shown in that feature to an AI provider so it can return an estimate or response. Review the in-app notice before sending. <strong>[Before publication, list the active AI providers, the types of inputs each receives, and their retention or model-training terms.]</strong></p>
 <h2>Service providers and sharing</h2><p>We use service providers to operate the product: Supabase for authentication and app services, Apple and Google for sign-in, Apple HealthKit when you connect it, Brevo for waitlist email, and AI providers only when you choose an AI feature. We do not sell personal or health information and do not use health data for advertising. We may disclose information if required by law or to protect the service and its users.</p>
 <h2>How long we keep information</h2><p>We keep account information while your account is active and for the time needed to provide the service, meet legal obligations, resolve disputes, and protect the service. Waitlist information is kept until you unsubscribe or ask us to remove it. <strong>[Confirm the actual retention period for backups, support messages, and provider logs before publication.]</strong></p>
-<h2>Your choices and deletion</h2><ul><li>Change Apple Health permissions in Apple Health or iOS Settings.</li><li>Delete your CŌR account in the app’s Settings under “Delete Account.” Account deletion removes the account and associated CŌR data from active systems; <strong>[confirm backup deletion timing and any records that must be retained]</strong>.</li><li>Use the unsubscribe link in a Brevo email to stop waitlist messages, or email <a href="mailto:support@coractive.co">support@coractive.co</a> to request removal.</li><li>Contact us to ask about access, correction, or deletion of information.</li></ul>
-<h2>Security and children</h2><p>We use technical and organizational safeguards designed to protect information. No online service can guarantee absolute security. CŌR is not designed for children under 13, and we do not knowingly ask children under 13 to create an account.</p>
-<h2>Changes to this policy</h2><p>We may update this policy as CŌR changes. We will update the date above and provide additional notice when required.</p>
+<h2>Your choices and deletion</h2><ul><li>Change Apple Health permissions in Apple Health or iOS Settings.</li><li>Delete your COR account in the app’s Settings under “Delete Account.” Account deletion removes the account and associated COR data from active systems; <strong>[confirm backup deletion timing and any records that must be retained]</strong>.</li><li>Use the unsubscribe link in a Brevo email to stop waitlist messages, or email <a href="mailto:support@coractive.co">support@coractive.co</a> to request removal.</li><li>Contact us to ask about access, correction, or deletion of information.</li></ul>
+<h2>Security and children</h2><p>We use technical and organizational safeguards designed to protect information. No online service can guarantee absolute security. COR is not designed for children under 13, and we do not knowingly ask children under 13 to create an account.</p>
+<h2>Changes to this policy</h2><p>We may update this policy as COR changes. We will update the date above and provide additional notice when required.</p>
 '''
 
 terms_body = '''
-<p><strong>Draft for review:</strong> This draft describes the intended CŌR service. Confirm the bracketed company and jurisdiction details and review the final terms before publication.</p>
-<h2>About CŌR</h2><p>CŌR is a nutrition and fitness app from CŌR Active. It offers food logging, nutrition information, workout tracking, progress tools, Apple Health connections, and optional AI-assisted features. The app is coming soon.</p>
-<h2>Accounts</h2><p>You may create an account using Sign in with Apple or Google. Keep your sign-in details secure and provide accurate information. You can delete your account through Settings in the app. Account deletion removes your CŌR account and associated data from active systems, subject to the retention details in the Privacy Policy.</p>
-<h2>Health and fitness information</h2><p>CŌR is for general wellness and fitness information. Calorie, nutrition, body-fat, workout, and AI-generated values may be estimates and can be incomplete or inaccurate. They are not medical advice, diagnosis, or treatment, and should not replace advice from a qualified health professional. Use your judgment and stop any activity that feels unsafe.</p>
+<p><strong>Draft for review:</strong> This draft describes the intended COR service. Confirm the bracketed company and jurisdiction details and review the final terms before publication.</p>
+<h2>About COR</h2><p>COR is a nutrition and fitness app from COR Active. It offers food logging, nutrition information, workout tracking, progress tools, Apple Health connections, and optional AI-assisted features. The app is coming soon.</p>
+<h2>Accounts</h2><p>You may create an account using Sign in with Apple or Google. Keep your sign-in details secure and provide accurate information. You can delete your account through Settings in the app. Account deletion removes your COR account and associated data from active systems, subject to the retention details in the Privacy Policy.</p>
+<h2>Health and fitness information</h2><p>COR is for general wellness and fitness information. Calorie, nutrition, body-fat, workout, and AI-generated values may be estimates and can be incomplete or inaccurate. They are not medical advice, diagnosis, or treatment, and should not replace advice from a qualified health professional. Use your judgment and stop any activity that feels unsafe.</p>
 <h2>Apple Health and connected services</h2><p>Apple Health access is optional and controlled by permissions on your device. You are responsible for reviewing those permissions and any third-party service terms that apply to services you choose to connect.</p>
 <h2>Optional AI features</h2><p>AI-assisted features are optional and may produce inaccurate or incomplete results. You are responsible for reviewing an estimate or response before relying on it or saving it. When you choose an AI feature, the information shown in that feature may be sent to a service provider to generate a result.</p>
-<h2>Subscriptions and payments</h2><p>CŌR is free to start, with CŌR Pro available in the app. Any price, trial, renewal period, and cancellation terms will be shown before you confirm a purchase. App Store subscriptions are managed through your Apple account. <strong>[Confirm subscription terms and any trial details before launch.]</strong></p>
-<h2>Acceptable use</h2><p>Do not misuse CŌR, interfere with its operation, attempt unauthorized access, or use it unlawfully. Do not submit content you do not have the right to use or that violates another person’s rights.</p>
+<h2>Subscriptions and payments</h2><p>COR is free to start, with COR Pro available in the app. Any price, trial, renewal period, and cancellation terms will be shown before you confirm a purchase. App Store subscriptions are managed through your Apple account. <strong>[Confirm subscription terms and any trial details before launch.]</strong></p>
+<h2>Acceptable use</h2><p>Do not misuse COR, interfere with its operation, attempt unauthorized access, or use it unlawfully. Do not submit content you do not have the right to use or that violates another person’s rights.</p>
 <h2>Service availability and changes</h2><p>We may update, suspend, or discontinue features to maintain or improve the service, comply with law, or address safety or security concerns. We will provide notice where required.</p>
-<h2>Intellectual property</h2><p>CŌR Active owns or licenses CŌR, its software, branding, and content. These terms give you a personal, limited, non-transferable right to use the app for its intended purpose. You keep ownership of content you submit, and authorize us to process it only as needed to provide the features you choose.</p>
-<h2>Disclaimers and liability</h2><p>To the extent permitted by law, CŌR is provided as available and without guarantees that every result will be accurate, uninterrupted, or suitable for your needs. Nothing in these terms removes rights that cannot legally be limited. <strong>[Have counsel complete jurisdiction-specific warranty and liability language.]</strong></p>
+<h2>Intellectual property</h2><p>COR Active owns or licenses COR, its software, branding, and content. These terms give you a personal, limited, non-transferable right to use the app for its intended purpose. You keep ownership of content you submit, and authorize us to process it only as needed to provide the features you choose.</p>
+<h2>Disclaimers and liability</h2><p>To the extent permitted by law, COR is provided as available and without guarantees that every result will be accurate, uninterrupted, or suitable for your needs. Nothing in these terms removes rights that cannot legally be limited. <strong>[Have counsel complete jurisdiction-specific warranty and liability language.]</strong></p>
 <h2>Governing law and contact</h2><p><strong>[Confirm the contracting legal entity and governing-law jurisdiction before publication.]</strong> For questions, contact <a href="mailto:support@coractive.co">support@coractive.co</a>.</p>
 '''
 
 for slug, title, description, body in [
-    ('privacy', 'Privacy Policy', 'Draft privacy policy for CŌR Active, the COR Active health and fitness app.', privacy_body),
-    ('terms', 'Terms of Use', 'Draft terms for using the CŌR Active health and fitness app.', terms_body)
+    ('privacy', 'Privacy Policy', 'Draft privacy policy for COR Active, the COR Active health and fitness app.', privacy_body),
+    ('terms', 'Terms of Use', 'Draft terms for using the COR Active health and fitness app.', terms_body)
 ]:
     target = ROOT / 'dist' / slug
     target.mkdir(parents=True, exist_ok=True)
@@ -264,12 +296,13 @@ waitlist_privacy_target.mkdir(parents=True, exist_ok=True)
 waitlist_privacy_html = legal_page('Waitlist Privacy Notice', 'waitlist/privacy', 'How COR handles launch waitlist information.', waitlist_privacy_body).replace('November 1, 2026', 'November 13, 2026').replace('<p><span class="draft-banner">DRAFT — FOR REVIEW</span></p>', '')
 (waitlist_privacy_target / 'index.html').write_text(waitlist_privacy_html)
 
-not_found = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | COR Active</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"></head><body><main class="not-found"><h1>Page not found.</h1><p>That address doesn’t lead to a CŌR page. Head back to the site and keep going.</p><a class="solid-button dot-button" href="/"><span class="dot-label">Back to CŌR Active</span></a></main></body></html>'''
+not_found = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | COR Active</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/style.css"></head><body><main class="not-found"><h1>Page not found.</h1><p>That address doesn’t lead to a COR page. Head back to the site and keep going.</p><a class="solid-button dot-button" href="/"><span class="dot-label">Back to COR Active</span></a></main></body></html>'''
 (ROOT / 'dist' / '404.html').write_text(not_found)
 (ROOT / 'dist' / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://coractive.co/sitemap.xml\n')
 (ROOT / 'dist' / 'sitemap.xml').write_text('''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://coractive.co/</loc></url>
+  <url><loc>https://coractive.co/support/</loc></url>
   <url><loc>https://coractive.co/privacy/</loc></url>
   <url><loc>https://coractive.co/terms/</loc></url>
 </urlset>
@@ -290,7 +323,7 @@ def waitlist_status_page(title, heading, message, detail, confirmed=False):
 <svg class="waitlist-result-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{symbol}</svg>
 <p class="waitlist-result-eyebrow">COR Active · Launch waitlist</p><h1>{escape(heading)}</h1>
 <p class="waitlist-result-message">{escape(message)}</p><p class="waitlist-result-detail">{detail}</p>
-<a class="solid-button dot-button" href="/#features"><span class="dot-label">Explore CŌR</span></a>
+<a class="solid-button dot-button" href="/#features"><span class="dot-label">Explore COR</span></a>
 <p class="waitlist-result-help">Need a hand? <a href="mailto:{escape(SUPPORT_EMAIL, quote=True)}">{escape(SUPPORT_EMAIL)}</a></p>
 </main><footer class="waitlist-result-footer"><a href="/privacy/">Privacy policy</a><span>© 2026 COR Active</span></footer>
 </body></html>'''
@@ -300,11 +333,11 @@ for slug, title, heading, message, detail, confirmed in [
      'Check your inbox for an email from COR Active. Follow the confirmation link to join the waitlist.',
      'No email yet? Check your spam folder. If you entered the wrong address, <a href="/#waitlist">try again</a>.', False),
     ('confirmed', 'Welcome to the waitlist', 'You’re on the list.',
-     'Thanks for confirming your email. We’ll send you early access news and let you know when CŌR launches.',
+     'Thanks for confirming your email. We’ll send you early access news and let you know when COR launches.',
      'You can unsubscribe at any time using the link in our emails.', True)
 ]:
     target = ROOT / 'dist' / 'waitlist' / slug
     target.mkdir(parents=True, exist_ok=True)
     (target / 'index.html').write_text(waitlist_status_page(title, heading, message, detail, confirmed))
 
-print('Built COR Active homepage, draft legal pages, waitlist confirmation pages, and SEO files')
+print('Built COR Active homepage, support, draft legal pages, waitlist confirmation pages, and SEO files')

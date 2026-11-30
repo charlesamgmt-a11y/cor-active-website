@@ -158,7 +158,7 @@ const screenViewer = document.querySelector('#screen-viewer');
 document.querySelectorAll('.screen-shot, .strength-screen-button').forEach(button => button.addEventListener('click', () => {
   const image = screenViewer.querySelector('img');
   image.src = button.dataset.screen;
-  image.alt = `${button.dataset.title} — CŌR app screen with illustrative records`;
+  image.alt = `${button.dataset.title} — COR app screen with illustrative records`;
   screenViewer.querySelector('h2').textContent = button.dataset.title;
   screenViewer.showModal();
 }));
@@ -194,7 +194,7 @@ function selectShowcase(index, moveFocus = false, fromScroll = false) {
   const image = showcaseCapture.querySelector('img');
   image.src = current.dataset.screen;
   if (changed && !matchMedia('(prefers-reduced-motion: reduce)').matches) image.animate([{opacity:.15},{opacity:1}], {duration:320,easing:'ease-out'});
-  image.alt = `${current.dataset.title} — CŌR app screen with illustrative records`;
+  image.alt = `${current.dataset.title} — COR app screen with illustrative records`;
   if (showcaseCount) showcaseCount.textContent = `${String(safeIndex + 1).padStart(2, '0')} — ${String(showcaseTabs.length).padStart(2, '0')}`;
   if (moveFocus) current.focus();
 }

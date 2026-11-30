@@ -33,7 +33,7 @@ def main():
         page = Page()
         page.feed(file.read_text())
         pages[file] = page
-    for name in ("index.html", "404.html", "robots.txt", "sitemap.xml"):
+    for name in ("index.html", "support/index.html", "404.html", "robots.txt", "sitemap.xml"):
         if not (ROOT / name).is_file():
             errors.append(f"Missing required output: {name}")
     refs = []
