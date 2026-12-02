@@ -79,34 +79,34 @@
     },
     {
       "title": "Bring nutrition and training together.",
-      "description": "Track daily calories, macros and water alongside workouts, weight and strength trends. Connect supported Apple Health data with permission and manage workouts on Apple Watch. COR Pro adds coaching and AI workout tools."
+      "description": "Track daily calories, macros and water alongside workouts, weight and strength trends. Connect supported Apple Health data with permission and manage workouts on Apple Watch. A COR Pro subscription is required for the main app. AI features are optional and need separate permission."
     }
   ],
   "plans": [
     {
-      "name": "Free",
-      "tagline": "Your everyday tracking",
-      "price": "0",
+      "name": "Monthly",
+      "tagline": "COR Pro, billed monthly",
+      "price": "In app at launch",
       "features": [
-        "Preview a personalized plan and targets",
-        "Food search, manual logging and recognized barcode lookup",
+        "Food search, manual logging and barcode lookup",
         "Daily calories, macros and hydration",
         "Workout logging and rest timers",
         "Weight and strength progress",
-        "Apple Health connection with permission"
+        "Apple Health connection with permission",
+        "Optional AI analysis and coaching, with separate permission"
       ]
     },
     {
-      "name": "COR Pro",
-      "tagline": "Optional AI tools",
+      "name": "Yearly",
+      "tagline": "COR Pro, billed yearly",
       "price": "In app at launch",
       "features": [
-        "Everything in Free",
-        "Meal-photo and text estimates",
-        "Restaurant menu scanning",
-        "Nutrition-label photos and new-product lookup",
-        "AI coach and weekly coaching",
-        "AI workouts and workout-photo import"
+        "Food search, manual logging and barcode lookup",
+        "Daily calories, macros and hydration",
+        "Workout logging and rest timers",
+        "Weight and strength progress",
+        "Apple Health connection with permission",
+        "Optional AI analysis and coaching, with separate permission"
       ]
     }
   ],
@@ -132,11 +132,11 @@
     },
     {
       "q": "Do I need an account to see my plan?",
-      "a": "No. You can answer the setup questions and review suggested targets and a goal timeline before signing in. Sign in when you want to keep and sync your plan."
+      "a": "You can answer the setup questions and review suggested targets and a goal timeline before signing in. An account and COR Pro subscription are required to use the main app."
     },
     {
-      "q": "What can I use without COR Pro?",
-      "a": "The core app includes your plan and targets, food search, manual entries, recognized barcode lookup, calorie and macro tracking, workout logging, strength and weight progress, and supported Apple Health connections. COR Pro adds select AI-assisted features; the exact offer is shown in the app."
+      "q": "Do I need COR Pro to use the app?",
+      "a": "Yes. A COR Pro subscription is required to access the main app, including food and workout logging. Monthly and annual plans are available. The app shows your price, renewal terms and any trial you are eligible for before you confirm a purchase. AI features are optional and require separate permission."
     },
     {
       "q": "How does COR Intelligence search work?",
