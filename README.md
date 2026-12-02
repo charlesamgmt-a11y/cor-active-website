@@ -41,9 +41,13 @@ Pricing stays “Free to start. CŌR Pro available in the app.” Real app captu
 illustrative records; the Duo render is a concept preview. Updated captures and
 Charles's background photos are pending.
 
-`/privacy/` and `/terms/` are public DRAFT review pages with placeholders, not
-approved final policies. `support@coractive.co` is displayed, but delivery has
-not been verified. The waitlist is disabled and collects no addresses.
+`/privacy/` describes the verified launch data flows and the accepted18+ audience,
+using COR Active as the public brand. Its December2,2026 revision includes
+Google Gemini paid-service processing, separate safety retention, and the limits
+of account deletion across providers. `/support/` includes account, billing,
+privacy and deletion help. `support@coractive.co` is configured, but actual inbox
+delivery and reply acceptance still need verification. `/terms/` remains a draft;
+the app links Apple's Standard EULA for its software license.
 
 ## Waitlist integration
 
