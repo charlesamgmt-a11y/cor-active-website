@@ -215,7 +215,7 @@ def legal_page(title, slug, description, body, updated='November 1, 2026', draft
 <title>{escape(title)} | COR Active</title><meta name="description" content="{escape(description, quote=True)}">
 <meta name="robots" content="noindex,follow"><link rel="canonical" href="https://coractive.co/{slug}/">
 <meta name="theme-color" content="#000000"><link rel="icon" href="{versioned_asset('favicon-32.png')}" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"></head>
+<link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="{versioned_asset('style.css')}"></head>
 <body class="legal-page"><a class="skip-link" href="#legal-main">Skip to content</a><nav class="legal-nav" aria-label="Main navigation"><a class="legal-brand" href="/">{BRAND}</a><a href="/support/">Support</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav><main id="legal-main" class="legal-document" tabindex="-1">
 <header>{draft_notice}<h1>{escape(title)}</h1><p class="last-updated">Last updated: {escape(updated)}</p></header>
 <article>{body}<p class="legal-top-link"><a href="mailto:{escape(SUPPORT_EMAIL, quote=True)}">Questions? Contact {escape(SUPPORT_EMAIL)}</a></p><a class="legal-top-link" href="/">Return to {BRAND} Active</a></article>
